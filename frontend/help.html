@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help - Qwen Image Edit</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .help-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .help-content {
+            background: var(--card-background);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        .help-content h2 {
+            color: var(--primary-color);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .help-content h2:first-child {
+            margin-top: 0;
+        }
+        .help-content h3 {
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .help-content p, .help-content li {
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+        .help-content ul {
+            padding-left: 1.5rem;
+        }
+        .help-content li {
+            margin-bottom: 0.5rem;
+        }
+        .help-content code {
+            background: var(--secondary-color);
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+        .help-content pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+        }
+        .help-content pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-bottom: 1.5rem;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .feature-card {
+            background: var(--secondary-color);
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+        .feature-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-color);
+        }
+        .feature-card p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        .shortcut-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        .shortcut-table th, .shortcut-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .shortcut-table th {
+            background: var(--secondary-color);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="help-container">
+        <a href="index.html" class="back-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Back to Editor
+        </a>
+
+        <div class="help-content">
+            <h1>Qwen Image Edit - Help Guide</h1>
+            <p>A web application for AI-powered image editing using text prompts.</p>
+
+            <h2>Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Text-Prompted Editing</h4>
+                    <p>Describe how you want to edit your image in natural language</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Preserve Dimensions</h4>
+                    <p>Output images maintain the same aspect ratio as the input</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Iterative Editing</h4>
+                    <p>Continue refining your edits with "Edit This Result"</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Image Lightbox</h4>
+                    <p>Click any image to view it full-screen</p>
+                </div>
+            </div>
+
+            <h2>How to Use</h2>
+
+            <h3>Basic Editing</h3>
+            <ol>
+                <li><strong>Upload an image</strong>: Drag and drop an image onto the upload area, or click to browse</li>
+                <li><strong>Enter a prompt</strong>: Describe how you want to edit the image</li>
+                <li><strong>Click "Edit Image"</strong>: Wait for the AI to process (30-60 seconds on first request)</li>
+                <li><strong>View results</strong>: Original and edited images are shown side by side</li>
+            </ol>
+
+            <h3>Iterative Editing</h3>
+            <p>After receiving a result, you can continue editing:</p>
+            <ol>
+                <li>Click <strong>"Edit This Result"</strong> to use the edited image as your new input</li>
+                <li>Enter a new prompt for the next edit</li>
+                <li>Repeat as many times as you like</li>
+            </ol>
+
+            <h3>Viewing Images</h3>
+            <ul>
+                <li>Click on any image to open it in full-screen lightbox mode</li>
+                <li>Press <code>Escape</code> or click the X button to close</li>
+                <li>Click outside the image to close</li>
+            </ul>
+
+            <h2>Example Prompts</h2>
+            <p>Try these prompts to get started:</p>
+            <ul>
+                <li>"Turn this into a watercolor painting"</li>
+                <li>"Add a sunset in the background"</li>
+                <li>"Make it look like winter with snow"</li>
+                <li>"Convert to anime style"</li>
+                <li>"Add sunglasses to the person"</li>
+                <li>"Change the background to a beach"</li>
+                <li>"Make it look like a vintage photograph"</li>
+                <li>"Add dramatic lighting"</li>
+                <li>"Turn day into night"</li>
+            </ul>
+
+            <h2>Keyboard Shortcuts</h2>
+            <table class="shortcut-table">
+                <tr>
+                    <th>Shortcut</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td><code>Escape</code></td>
+                    <td>Close lightbox or modal</td>
+                </tr>
+                <tr>
+                    <td><code>Click outside</code></td>
+                    <td>Close lightbox or modal</td>
+                </tr>
+            </table>
+
+            <h2>Tips for Better Results</h2>
+            <ul>
+                <li><strong>Be specific</strong>: "Add a red sports car in the background" works better than "add a car"</li>
+                <li><strong>Describe the style</strong>: Include artistic styles like "oil painting", "watercolor", "photorealistic"</li>
+                <li><strong>Mention lighting</strong>: "warm sunset lighting", "dramatic shadows", "soft diffused light"</li>
+                <li><strong>Iterate</strong>: Use "Edit This Result" to gradually refine your image</li>
+                <li><strong>Keep originals</strong>: Download results you like before continuing to edit</li>
+            </ul>
+
+            <h2>Troubleshooting</h2>
+
+            <h3>"Cannot connect to the server"</h3>
+            <p>Ensure the backend server is running on port 8000.</p>
+
+            <h3>"Job timed out"</h3>
+            <p>The AI workers may be starting up. Try again - subsequent requests are faster.</p>
+
+            <h3>Processing takes a long time</h3>
+            <p>First requests take 30-60 seconds while workers warm up. Subsequent requests are much faster.</p>
+
+            <h2>Technical Information</h2>
+            <ul>
+                <li><strong>AI Model</strong>: Qwen-Image-Edit-2509</li>
+                <li><strong>Infrastructure</strong>: RunPod Serverless</li>
+                <li><strong>Backend</strong>: FastAPI (Python)</li>
+                <li><strong>Frontend</strong>: Vanilla JavaScript</li>
+            </ul>
+
+            <h2>API Endpoints</h2>
+            <table class="shortcut-table">
+                <tr>
+                    <th>Endpoint</th>
+                    <th>Method</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>/api/edit</code></td>
+                    <td>POST</td>
+                    <td>Edit image with file upload</td>
+                </tr>
+                <tr>
+                    <td><code>/api/edit-url</code></td>
+                    <td>POST</td>
+                    <td>Edit image from URL</td>
+                </tr>
+                <tr>
+                    <td><code>/api/status/{job_id}</code></td>
+                    <td>GET</td>
+                    <td>Check job status</td>
+                </tr>
+                <tr>
+                    <td><code>/api/health</code></td>
+                    <td>GET</td>
+                    <td>Health check</td>
+                </tr>
+            </table>
+        </div>
+
+        <footer>
+            <p>Powered by <a href="https://runpod.io" target="_blank">RunPod</a> & Qwen-Image-Edit-2509</p>
+        </footer>
+    </div>
+</body>
+</html>

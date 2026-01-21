@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qwen Image Edit</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Qwen Image Edit</h1>
+            <p class="subtitle">Edit images with AI using text prompts</p>
+            <a href="help.html" class="help-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                Help & Guide
+            </a>
+        </header>
+
+        <main>
+            <div class="editor-panel">
+                <!-- Upload Section -->
+                <section class="upload-section">
+                    <h2>1. Upload Image</h2>
+                    <div class="dropzone" id="dropzone">
+                        <div class="dropzone-content">
+                            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            <p>Drag & drop an image here</p>
+                            <p class="dropzone-hint">or click to browse</p>
+                        </div>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+
+                    <!-- Image Preview -->
+                    <div class="preview-container" id="previewContainer" style="display: none;">
+                        <img id="previewImage" alt="Preview">
+                        <button class="remove-btn" id="removeImage" title="Remove image">&times;</button>
+                    </div>
+                </section>
+
+                <!-- Prompt Section -->
+                <section class="prompt-section">
+                    <h2>2. Enter Edit Prompt</h2>
+                    <textarea
+                        id="promptInput"
+                        placeholder="Describe how you want to edit the image...&#10;&#10;Examples:&#10;- Turn this cat into a dog&#10;- Add sunglasses to the person&#10;- Change the background to a beach&#10;- Make it look like a painting"
+                        rows="4"
+                    ></textarea>
+
+                    <div class="example-prompts">
+                        <span class="example-label">Try:</span>
+                        <button class="example-btn" data-prompt="Turn this into a watercolor painting">Watercolor</button>
+                        <button class="example-btn" data-prompt="Add a sunset in the background">Add Sunset</button>
+                        <button class="example-btn" data-prompt="Make it look like winter with snow">Winter Scene</button>
+                        <button class="example-btn" data-prompt="Convert to anime style">Anime Style</button>
+                    </div>
+                </section>
+
+                <!-- Submit Button -->
+                <button class="submit-btn" id="submitBtn" disabled>
+                    <span class="btn-text">Edit Image</span>
+                    <span class="btn-loading" style="display: none;">
+                        <span class="spinner"></span>
+                        Processing...
+                    </span>
+                </button>
+
+                <!-- Status Message -->
+                <div class="status-message" id="statusMessage" style="display: none;"></div>
+            </div>
+
+            <!-- Result Section -->
+            <div class="result-panel" id="resultPanel" style="display: none;">
+                <h2>Result</h2>
+                <div class="result-images">
+                    <div class="result-image-container">
+                        <h3>Original</h3>
+                        <img id="originalResult" alt="Original">
+                    </div>
+                    <div class="result-image-container">
+                        <h3>Edited</h3>
+                        <img id="editedResult" alt="Edited">
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <button class="action-btn download-btn" id="downloadBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Download Result
+                    </button>
+                    <button class="action-btn edit-result-btn" id="editResultBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                        Edit This Result
+                    </button>
+                    <button class="action-btn new-edit-btn" id="newEditBtn">
+                        Start New Edit
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by <a href="https://runpod.io" target="_blank">RunPod</a> & Qwen-Image-Edit-2509</p>
+        </footer>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal" id="errorModal" style="display: none;">
+        <div class="modal-content">
+            <h3>Error</h3>
+            <p id="errorMessage"></p>
+            <button class="modal-close" id="closeModal">Close</button>
+        </div>
+    </div>
+
+    <!-- Image Lightbox -->
+    <div class="lightbox" id="lightbox" style="display: none;">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <img id="lightboxImage" alt="Enlarged view">
+    </div>
+
+    <script src="app.js?v=7"></script>
+</body>
+</html>
